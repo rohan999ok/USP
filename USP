@@ -1,0 +1,89 @@
+proto@BOOK-I7M095O7DF:~$ cut -d "," -f2,3 employees.csv
+Name,Department
+John Doe,Finance
+Maria Smith,HR
+Raj Kumar,Support
+Asha Intern,IT
+Amit Verma,Finance
+proto@BOOK-I7M095O7DF:~$ awk -F, '$4 > 50000' employees.csv
+EmpID,Name,Department,Salary,Experience
+1,John Doe,Finance,60000,5
+5,Amit Verma,Finance,70000,6
+proto@BOOK-I7M095O7DF:~$ grep -c ",Finance," employees.csv
+2
+proto@BOOK-I7M095O7DF:~$ sed 's/Intern/Associate/g' employees.csv > updated_employees.csv
+proto@BOOK-I7M095O7DF:~$ sort -t "," -k4,4n inventory.txt
+ItemID,ItemName,Category,Stock,Price
+5,Chair,Furniture,5,2000
+3,Bag,Travel,12,1500
+1,Laptop,Electronics,20,55000
+2,Mouse,Electronics,50,500
+4,Pen,Stationery,100,20
+proto@BOOK-I7M095O7DF:~$ cut -c 1-7 inventory.txt
+ItemID,
+1,Lapto
+2,Mouse
+3,Bag,T
+4,Pen,S
+5,Chair
+proto@BOOK-I7M095O7DF:~$ cut -d "," -f3 inventory.txt | sort | uniq
+Category
+Electronics
+Furniture
+Stationery
+Travel
+proto@BOOK-I7M095O7DF:~$ head -n 1000 inventory.txt | tail -n 8
+ItemID,ItemName,Category,Stock,Price
+1,Laptop,Electronics,20,55000
+2,Mouse,Electronics,50,500
+3,Bag,Travel,12,1500
+4,Pen,Stationery,100,20
+5,Chair,Furniture,5,2000
+proto@BOOK-I7M095O7DF:~$ cut -d "," -f4,5 staff.txtcut -d "," -f4,5 staff.txt
+cut: only one list may be specified
+Try 'cut --help' for more information.
+proto@BOOK-I7M095O7DF:~$ cut -d "," -f4,5 staff.txt
+YearJoined,Rating
+2020,4
+2021,5
+2019,3
+2022,4
+2018,5
+2023,3
+2021,4
+2020,5
+proto@BOOK-I7M095O7DF:~$ tail -n 4 staff.txt
+5,Sonia,Tech,2018,5
+6,Aman,Support,2023,3
+7,Neha,Admin,2021,4
+8,Jose,Tech,2020,5
+proto@BOOK-I7M095O7DF:~$ grep ",Support," staff.txt
+1,John,Support,2020,4
+3,Aditi,Support,2019,3
+6,Aman,Support,2023,3
+proto@BOOK-I7M095O7DF:~$ tr 'A-Z' 'a-z' < staff.txt > staff_lower.txt
+proto@BOOK-I7M095O7DF:~$ cut -d "," -f2,3 vendors.txt
+Name,Location
+Titan Corp,Mumbai
+FreshMart,Delhi
+QuickFix,Bangalore
+Foodies,Chennai
+TechLine,Pune
+proto@BOOK-I7M095O7DF:~$ while read line; do echo "$line" | head -c 10; echo; done < vendors.txt
+VendorID,N
+1,Titan Co
+2,FreshMar
+3,QuickFix
+4,Foodies,
+5,TechLine
+proto@BOOK-I7M095O7DF:~$ sed 's/\([^,]*,[^,]*,[^,]*\),[^,]*/\1/' vendors.txt
+VendorID,Name,Location,Phone
+1,Titan Corp,Mumbai,9876543210
+2,FreshMart,Delhi,9812345678
+3,QuickFix,Bangalore,9087654321
+4,Foodies,Chennai,9823456710
+5,TechLine,Pune,9123456789
+proto@BOOK-I7M095O7DF:~$ grep ",98[0-9]*$" vendors.txt
+1,Titan Corp,Mumbai,Electronics,9876543210
+2,FreshMart,Delhi,Grocery,9812345678
+4,Foodies,Chennai,Snacks,9823456710
